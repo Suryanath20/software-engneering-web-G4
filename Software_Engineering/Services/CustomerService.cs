@@ -102,8 +102,8 @@ public class CustomerService : ICustomerService
         if (user == null) return false;
 
         user.IsActive = !user.IsActive;
-        await _userManager.UpdateAsync(user);
-        return true;
+        var result = await _userManager.UpdateAsync(user);
+return result.Succeeded;
     }
 
     public string GenerateSecurePassword()
